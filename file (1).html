@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AHT Calculator (Seconds)</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .container {
+      background: white;
+      border-radius: 16px;
+      padding: 40px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+      width: 100%;
+      max-width: 400px;
+    }
+    h1 {
+      margin: 0 0 10px 0;
+      text-align: center;
+      color: #333;
+    }
+    p.subtitle {
+      text-align: center;
+      color: #666;
+      margin-bottom: 30px;
+    }
+    label {
+      display: block;
+      margin-bottom: 6px;
+      color: #555;
+      font-weight: 500;
+    }
+    input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      margin-bottom: 15px;
+      font-size: 16px;
+    }
+    .time-row {
+      display: flex;
+      gap: 10px;
+    }
+    .time-row input {
+      flex: 1;
+    }
+    button {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    button:hover {
+      opacity: 0.9;
+    }
+    .result {
+      display: none;
+      margin-top: 25px;
+      background: #f5f5f5;
+      border-radius: 10px;
+      padding: 20px;
+      text-align: center;
+    }
+    .result.show {
+      display: block;
+    }
+    .result-value {
+      font-size: 40px;
+      font-weight: bold;
+      color: #667eea;
+    }
+    .error {
+      color: #e74c3c;
+      font-size: 14px;
+      display: none;
+    }
+    .error.show {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>📊 AHT Calculator</h1>
+    <p class="subtitle">Average Handling Time (seconds per case)</p>
+
+    <label for="cases">Cases Processed</label>
+    <input type="number" id="cases" min="1" placeholder="e.g. 25">
+
+    <div class="time-row">
+      <div style="flex:1">
+        <label for="hours">Hours Worked</label>
+        <input type="number" id="hours" min="0" max="24" placeholder="e.g. 8">
+      </div>
+      <div style="flex:1">
+        <label for="minutes">Minutes</label>
+        <input type="number" id="minutes" min="0" max="59" placeholder="e.g. 30">
+      </div>
+    </div>
+
+    <div class="error" id="error">Please enter valid values (≥1 case and positive time)</div>
+
+    <button onclick="calculateAHT()">Calculate AHT</button>
+
+    <div class="result" id="result">
+      <div class="result-value" id="aht-value">--</div>
+      <div>seconds per case</div>
+    </div>
+  </div>
+
+  <script>
+    function calculateAHT() {
+      const cases = parseInt(document.getElementById('cases').value) || 0;
+      const hours = parseInt(document.getElementById('hours').value) || 0;
+      const minutes = parseInt(document.getElementById('minutes').value) || 0;
+
+      const totalSeconds = (hours * 3600) + (minutes * 60);
+      const errorEl = document.getElementById('error');
+      const resultEl = document.getElementById('result');
+      const ahtValue = document.getElementById('aht-value');
+
+      if (cases <= 0 || totalSeconds <= 0) {
+        errorEl.classList.add('show');
+        resultEl.classList.remove('show');
+        return;
+      }
+
+      errorEl.classList.remove('show');
+      const ahtSeconds = totalSeconds / cases;
+      ahtValue.textContent = Math.round(ahtSeconds);
+      resultEl.classList.add('show');
+    }
+
+    // Enter key triggers calculation
+    document.querySelectorAll('input').forEach(input => {
+      input.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') calculateAHT();
+      });
+    });
+  </script>
+</body>
+</html>
